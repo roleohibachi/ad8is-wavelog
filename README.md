@@ -36,7 +36,7 @@ adds new QSOs and leaves edits and deletes for manual handling.
 
 ## Install and try
 
-The built file is `dist/ad8is-wavelog-0.1.0-beta.1.h2kext`. Copy it to your
+The built file is `dist/ad8is-wavelog-0.1.0-beta.2.h2kext`. Copy it to your
 device using your normal file-transfer workflow. In Halo open **Settings →
 Extensions & Features → Install from file…**, choose it, and enable AD8IS
 Wavelog if needed. In an operation view's layout editor, add the **Wavelog**
@@ -227,6 +227,9 @@ time, band, mode or station-location can create a second contact instead.
 Deletions are not synchronized. No exactly-once delivery guarantee or live sync is claimed.
 
 ## Network permission and limits
+
+The install screen asks for settings-write access to persist recovery state for
+interrupted uploads. The dashboard can clear that state after review.
 
 The install screen asks for `*` network access because each user supplies their
 own Wavelog hostname. Extension-generated URLs are restricted to the configured

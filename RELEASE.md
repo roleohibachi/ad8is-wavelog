@@ -1,4 +1,7 @@
-# 0.1.0-beta.1 — unstable release notes
+# 0.1.0-beta.2 — unstable release notes
+
+This release declares the settings-write capability used to persist interrupted
+push recovery state.
 
 AD8IS Wavelog pushes new contacts from a Halo operation to Wavelog API v2.
 In the operation menu, open **Export Logs → Sync & Push to Services** and select

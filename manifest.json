@@ -1,12 +1,13 @@
 {
   "key": "ad8is-wavelog",
   "name": "AD8IS Wavelog",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "description": "Review station-locations and upload operation QSOs to Wavelog API v2.",
   "category": "dashboard",
   "api": 28,
   "icon": "file-upload-outline",
   "hooks": ["panel", "account", "transfer"],
+  "requiresSettingsWrite": true,
   "sharedDependencies": {
     "@ham2k/lib-callsigns": "^1.0.0",
     "@ham2k/lib-country-files": "^1.0.0",

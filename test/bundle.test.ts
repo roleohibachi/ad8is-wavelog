@@ -6,6 +6,9 @@ import type { AccountHook, HookContext, PanelHook, ExportRequest, ResultMessage,
 
 test("built bundle renders without network and performs only explicit account reads through the SDK", async () => {
   const manifest = JSON.parse(await readFile(new URL("../manifest.json", import.meta.url), "utf8"))
+  const packedManifest = JSON.parse(await readFile(new URL("../build/manifest.json", import.meta.url), "utf8"))
+  assert.equal(packedManifest.requiresSettingsWrite, true)
+  assert.match(packedManifest.about, /interrupted-push recovery/)
   const source = await readFile(new URL("../build/index.js", import.meta.url), "utf8")
   const definitions: {
     key: string
@@ -121,9 +124,10 @@ test("built bundle renders without network and performs only explicit account re
   assert.deepEqual(manifest.domains, ["*"])
   assert.equal(manifest.api, 28)
   assert.equal(manifest.webSockets, undefined)
-  assert.equal(
-    Object.keys(manifest).some((key) => key.startsWith("requires")),
-    false,
+  assert.equal(manifest.requiresSettingsWrite, true)
+  assert.deepEqual(
+    Object.keys(manifest).filter((key) => key.startsWith("requires")),
+    ["requiresSettingsWrite"],
   )
   const hook = registrations[0].hook as PanelHook
   const context = new Proxy({} as HookContext, { get: (_target, key) => (key === "account" ? undefined : key === "online" ? false : unexpected()) })

@@ -20,7 +20,8 @@ reported as duplicates are not linked to Halo automatically. If a push outcome
 is uncertain, inspect Wavelog, then use **Review paused push…** in the Wavelog
 dashboard menu before retrying.
 
-The extension requests wildcard network access for user-supplied Wavelog
+The extension requests settings-write access to persist interrupted-push recovery
+state. The extension requests wildcard network access for user-supplied Wavelog
 hostnames. It requires a trusted public HTTPS endpoint. Halo may follow server
 redirects. Use a trusted canonical URL. See the project README for fields sent,
 settings and limitations.

@@ -1,5 +1,21 @@
 # Device acceptance
 
+## Beta.2 — Catalog capability audit
+
+- Beta.1 was rejected because the manifest omitted `requiresSettingsWrite`.
+  Beta.2 declares it for the interrupted-push recovery setting.
+- Verified API 28 for transfer, declared panel/account/transfer hooks, public
+  HTTPS wildcard domain, the settings-write capability, account storage, and
+  the packed about text and license notices. No other `requires*` grants are
+  used by the extension source. The bundle has no `.env` entry.
+- 73 tests, typecheck, formatting and package validation pass. The packager
+  could not perform its activation preflight with the host country library;
+  the separate bundled activation test passes with library stand-ins.
+- The 60-second interactive push timeout, crash during a chunk, remote
+  duplicate reconciliation and cross-device recovery remain limitations for
+  real-world testing. A successful phone test was reported for alpha.13.
+- Beta.2 SHA-256: `7a4a1b4995faec03d25c5f418f8af1d07000c3aa9590c96b476941fa20c0c0c9`.
+
 ## Beta.1 — Unstable package
 
 - `dist/ad8is-wavelog-0.1.0-beta.1.h2kext` SHA-256: `77ac453dd8e762c6783f027e815cfd15d56da11cabf85a7512a148fbb23de8cb`.
