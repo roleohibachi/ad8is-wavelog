@@ -1,5 +1,16 @@
 # Device acceptance
 
+## Beta.1 — Unstable package
+
+- `dist/ad8is-wavelog-0.1.0-beta.1.h2kext` SHA-256: `77ac453dd8e762c6783f027e815cfd15d56da11cabf85a7512a148fbb23de8cb`.
+- 73 tests, typecheck, formatting, package and archive checks passed. The
+  packager reports its known local country-library activation warning. The
+  separate bundled-SDK activation test passes.
+- The user verified alpha.13 native station creation and upload on a phone.
+  The exact app build and individual QSO field results were not recorded.
+  Beta.1 updates release documentation and version metadata.
+- The Wavelog dashboard remains available for diagnostics and recovery.
+
 ## Alpha.12 — Native push to existing stations
 
 - API 28 with `EXP PUSH`. Open the active operation’s **⋮ → Export Logs →

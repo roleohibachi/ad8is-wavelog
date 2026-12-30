@@ -50,9 +50,7 @@ the replacement, then revisit catalog submission with Sebastian.
   stations should produce an actionable result directing the operator to that
   setup step. Move normalization and match settings into storage shared
   by both hooks. Verify how existing panel settings can be carried forward,
-  and document any values that need re-entry. Once native upload is validated,
-  remove the dashboard's duplicate upload action and keep only the station
-  management entry point the new workflow needs.
+  and document any values that need re-entry. The human chose to retain the dashboard as a diagnostic and recovery tool.
 
 ### Station creation preflight in Export Logs
 

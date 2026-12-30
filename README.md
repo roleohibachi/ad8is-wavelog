@@ -10,7 +10,7 @@ phases in [PLAN.md](PLAN.md). This release supports API v2 tokens only.
 The existing WaveRover wrapper is unaffected.
 
 The dashboard supports preview, station creation and manual upload. On API 28,
-alpha.13 also adds a working native push under the active operation's
+this release offers native push under the active operation's
 **⋮ → Export Logs → Sync & Push to Services**. Type `EXP PUSH` in the call
 field if the section is hidden on the experimental Halo build.
 
@@ -23,8 +23,9 @@ hook call to one minute. Use one upload route per operation. Contacts
 previously sent through the dashboard have no Halo transfer history, and an
 already existing contact is reported for review without linking it.
 
-The first native version transfers core QSO fields, power and station
-activation references. It excludes private text and fields that Halo's
+Native Push transfers callsign, date and time, band, mode, frequency, reports,
+power, propagation and satellite fields, station callsign, grid and SOTA/POTA
+references. Other ADIF fields are not sent by this path. It excludes private text and fields that Halo's
 exporter might enrich through callsign lookup. Wavelog's single-contact JSON
 path can trigger server-side forwarding depending on station settings. Use
 a station with forwarding disabled for the first test.
@@ -35,13 +36,12 @@ adds new QSOs and leaves edits and deletes for manual handling.
 
 ## Install and try
 
-The built file is `dist/ad8is-wavelog-0.1.0-alpha.13.h2kext`. Copy it to your
+The built file is `dist/ad8is-wavelog-0.1.0-beta.1.h2kext`. Copy it to your
 device using your normal file-transfer workflow. In Halo open **Settings →
 Extensions & Features → Install from file…**, choose it, and enable AD8IS
 Wavelog if needed. In an operation view's layout editor, add the **Wavelog**
 panel, or keep the one you placed in Phase 1. Exact layout controls can vary by
-device. Alpha.10 requires Halo extension API 28 and access to `EXP PUSH` to
-exercise the native test row.
+device. Native push requires Halo extension API 28 and access to `EXP PUSH`.
 
 Under **Settings → Accounts → Wavelog**, enter your public HTTPS Wavelog base
 URL (including any installation subpath) and `wl2_` API v2 token. Connect/Test
@@ -252,8 +252,8 @@ HTML/login/challenge responses and reports an actionable error instead of
 displaying the response body. Authentication through a browser's existing SSO
 cookies is not used.
 
-Device testing through alpha.7 was reported working on November '26 BETA
-v26.11.0 build 193. The device OS has not been recorded; other platforms and
+The user verified the native upload workflow on a compatible device. The exact
+app build and individual test cases have not been recorded. The device OS has not been recorded; other platforms and
 individual edge cases are not implied to be verified. Installing an updated
 file under the same key updates the extension. After an upgrade, check that
 the account and panel settings remain, then run Test connection and Preview.
